@@ -17,24 +17,20 @@ import { Capsule, Project, ActivityLog, ActiveTab } from '../types';
 
 interface OverviewProps {
   capsules: Capsule[];
-  projects: Project[];
   activities: ActivityLog[];
   setActiveTab: (tab: ActiveTab) => void;
   codexConnected: boolean;
   onSelectCapsule: (capsuleId: string) => void;
-  onSelectProject: (project: Project) => void;
   onToggleCodex: () => void;
   triggerToast: (title: string, desc: string, type?: 'success' | 'info' | 'warning') => void;
 }
 
 export default function Overview({
   capsules,
-  projects,
   activities,
   setActiveTab,
   codexConnected,
   onSelectCapsule,
-  onSelectProject,
   onToggleCodex,
   triggerToast
 }: OverviewProps) {
@@ -123,28 +119,6 @@ export default function Overview({
           </div>
         </div>
 
-        {/* Widget 3: Connected Repositories */}
-        <div className="rounded-xl border border-neutral-200 bg-white p-4.5 shadow-xs dark:border-neutral-800 dark:bg-neutral-950">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider font-mono">Workspace Health</span>
-            <Layers className="h-4 w-4 text-neutral-600 dark:text-neutral-400" />
-          </div>
-          <div className="mt-3">
-            <span className="text-lg font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
-              {projects.length} Workspace Projects
-            </span>
-            <p className="text-[11px] text-neutral-500 mt-1">
-              Active synchronizer status is <span className="text-emerald-600 dark:text-emerald-400 font-medium">HEALTHY</span>. Stack matching is active.
-            </p>
-          </div>
-          <button
-            onClick={() => setActiveTab('projects')}
-            className="mt-3.5 w-full rounded-md border border-neutral-200 bg-neutral-50 py-1.5 text-center text-[11px] font-medium text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
-          >
-            Configure Repos
-          </button>
-        </div>
-
         {/* Widget 4: Marketplace Health / Operations */}
         <div className="rounded-xl border border-neutral-200 bg-white p-4.5 shadow-xs dark:border-neutral-800 dark:bg-neutral-950">
           <div className="flex items-center justify-between">
@@ -191,25 +165,6 @@ export default function Overview({
                 <div>
                   <span className="text-xs font-semibold text-neutral-950 dark:text-neutral-50 block">Browse Marketplace</span>
                   <span className="text-[11px] text-neutral-500 mt-0.5 block">Search {capsules.length} verified workflows to expand repository functions.</span>
-                </div>
-              </button>
-
-              <button 
-                onClick={() => {
-                  if (projects.length > 0) {
-                    onSelectProject(projects[0]);
-                  } else {
-                    triggerToast('No Connected Projects', 'Connect a workspace folder first under settings.', 'warning');
-                  }
-                }}
-                className="flex items-start gap-3 rounded-lg border border-neutral-200 p-3 text-left hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-900 transition-all cursor-pointer"
-              >
-                <div className="rounded-md bg-neutral-100 p-2 text-neutral-800 dark:bg-neutral-850 dark:text-neutral-200">
-                  <FileText className="h-4 w-4" />
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-neutral-950 dark:text-neutral-50 block">Create Project Brief</span>
-                  <span className="text-[11px] text-neutral-500 mt-0.5 block">Extract static tech-stack overview & module summaries securely.</span>
                 </div>
               </button>
 

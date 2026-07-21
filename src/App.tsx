@@ -5,7 +5,6 @@ import Navigation from './components/Navigation';
 import Overview from './components/Overview';
 import Marketplace from './components/Marketplace';
 import CapsuleDetail from './components/CapsuleDetail';
-import Projects from './components/Projects';
 import ProjectBrief from './components/ProjectBrief';
 import CapsuleSubmission from './components/CapsuleSubmission';
 import ActivityView from './components/Activity';
@@ -248,12 +247,10 @@ export default function App() {
             {activeTab === 'overview' && (
               <Overview
                 capsules={capsules}
-                projects={projects}
                 activities={activities}
                 setActiveTab={setActiveTab}
                 codexConnected={codexConnected}
                 onSelectCapsule={handleSelectCapsule}
-                onSelectProject={handleSelectProjectBrief}
                 onToggleCodex={() => setCodexConnected(!codexConnected)}
                 triggerToast={triggerToast}
               />
@@ -275,19 +272,6 @@ export default function App() {
                     setUseCodexCapsule(caps);
                   }
                 }}
-              />
-            )}
-
-            {activeTab === 'projects' && (
-              <Projects
-                projects={projects}
-                allCapsules={capsules}
-                onSelectProjectBrief={handleSelectProjectBrief}
-                onSelectCapsule={handleSelectCapsule}
-                onAddProject={handleAddProject}
-                onDeleteProject={handleDeleteProject}
-                onRestoreDefaultProjects={handleRestoreDefaultProjects}
-                triggerToast={triggerToast}
               />
             )}
 

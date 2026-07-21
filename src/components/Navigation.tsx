@@ -79,7 +79,6 @@ export default function Navigation({
   const navItems: { id: ActiveTab; label: string; icon: React.ComponentType<any> }[] = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'marketplace', label: 'Marketplace', icon: ShoppingBag },
-    { id: 'projects', label: 'Projects', icon: FolderGit2 },
     { id: 'capsules', label: 'Capsules', icon: Box },
     { id: 'activity', label: 'Activity', icon: Activity },
     { id: 'settings', label: 'Settings', icon: Settings },
