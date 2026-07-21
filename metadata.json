@@ -1,0 +1,6 @@
+{
+  "name": "VibeCache Marketplace",
+  "description": "VibeCache is a trusted marketplace and project intelligence platform for coding-agent capsules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
